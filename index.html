@@ -889,30 +889,66 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 <script>
 window.__SNAP__ = {
-  "generated_at": "2026-12-14T14:07:17+00:00",
+  "generated_at": "2026-12-14T17:02:47.005237+00:00",
   "repo": "nazarvalyo-dotcom/kikya-browser",
   "source": "https://api.github.com/repos/nazarvalyo-dotcom/kikya-browser/releases",
   "releases": [
+    {
+      "tag_name": "v0.4.1",
+      "name": "Kikya Browser v0.4.1",
+      "body": "# Kikya Browser v0.4.1\n\nHotfix for v0.4.0.\n\n## Fixed\n- **Windowed mode was broken**: in a non-maximized window the tab strip, address bar and caption buttons were clipped away (only the page content was visible). Root cause: the rounded-corner window region was built from `GetWindowRect` *screen* coordinates instead of window-relative ones, so the clipping region was shifted by the window's position on screen. Maximized mode was unaffected. The region is now built in window coordinates, and the tab WebView mount bounds respect the frame inset like the rest of the layout. Verified in both windowed and maximized modes.\n- **Popup panels (Downloads, Bookmarks, History, menu) didn't open**: the chrome WebView was raised in the z-order with `HWND_TOPMOST` (-1), which silently does nothing for child windows, so the panels were painted underneath the page content. Now raised with `HWND_TOP` (0), so panels appear as true overlays on top of the page.\n- **No more empty half-screen background when a panel opens**: the expanded chrome viewport no longer paints the toolbar gradient over the whole popup area — the gradient is confined to the top strip, and the area below the panel is transparent, showing the page underneath.\n- **Smooth window corners**: window corners are now rounded by DWM (`DWMWCP_ROUND`, anti-aliased, drop shadow preserved) instead of a GDI `CreateRoundRectRgn` region, whose hard staircase edge looked pixelated. The GDI region remains only as a pre-Windows-11 fallback.\n- **Dragged tab no longer disappears behind other tabs**: while dragging, a tab is pinned above its siblings (`z-index`) with a solid opaque fill, so it stays fully visible sliding over neighboring tabs (e.g. the google.com tab) instead of sinking underneath them.\n\n## Release files\n- `KikyaBrowser-Setup.exe` — installer\n- `kikya-browser.exe` — portable build\n\nWebsite: https://nazarvalyo-dotcom.github.io/kikya-site/\n",
+      "published_at": "2026-12-14T16:49:48Z",
+      "html_url": "https://github.com/nazarvalyo-dotcom/kikya-browser/releases/tag/v0.4.1",
+      "assets": [
+        {
+          "name": "kikya-browser.exe",
+          "browser_download_url": "https://github.com/nazarvalyo-dotcom/kikya-browser/releases/download/v0.4.1/kikya-browser.exe",
+          "download_count": 3
+        },
+        {
+          "name": "KikyaBrowser-Setup.exe",
+          "browser_download_url": "https://github.com/nazarvalyo-dotcom/kikya-browser/releases/download/v0.4.1/KikyaBrowser-Setup.exe",
+          "download_count": 3
+        }
+      ],
+      "notes_source": "github"
+    },
+    {
+      "tag_name": "v0.4.0",
+      "name": "Kikya Browser v0.4.0",
+      "body": "# Kikya Browser v0.4.0\n\n## What's new\n- **Customize appearance** (Menu → Customize appearance): light/dark scheme, accent and gradient colours, surface colour, glass opacity and blur, window/tab corner radius, density (compact/normal/spacious), tab style, UI font and size, animation mode (full/reduced/off), plus advanced custom CSS. Settings are stored in `settings.json`; the default is the \"Midnight\" preset.\n- **Window backdrop fix**: the window is now opaque with the documented DWM system backdrop (acrylic) instead of the old transparent-window hack — no more black corners/frame; the perimeter frame is painted in the theme surface colour and corner radius follows the Customize setting.\n- **Tab discarding (LRU)**: at most 4 tab renderers stay alive (active + most recently used). Older background tabs unload their renderer but keep title/URL/zoom in the tab strip and reload on activation — RAM stays bounded with many tabs open, nothing is closed behind your back.\n- **Performance**: coalesced UI state pushes (~16 ms bursts collapse into one), debounced disk saves (~250 ms, flushed synchronously on quit), and keyed tab rendering — tab elements are created once and reused, with FLIP/WAAPI compositor animations instead of full DOM rebuilds.\n- **Downloads panel reworked** (Chrome-style popup): header with a close button, a file-type icon per download (archives, images, media, apps, documents), filename with a `size • Done / time ago` subline, and an \"All downloads\" footer that opens the downloads folder.\n- **All tabs are frosted glass**: every tab — idle, hovered and active — has its own translucent fill with backdrop blur, so the whole tab strip looks like glass. The Customize glass opacity/blur sliders control it.\n- **Popup panels animate their background**: downloads, bookmarks, history, menu and customize now open as small Chrome-style popup windows anchored under the toolbar instead of a full-width inline block, and the panel container itself scales/fades from the anchor corner on both open and close (no more wooden snap).\n- **Chrome-sized tabs**: tab height and width now match Google Chrome's proportions (36 px tall, up to 240 px wide, min 80 px).\n\n## Fixed\n- **Windowed mode was broken**: in a non-maximized window the tab strip, address bar and caption buttons were clipped away (only the page content was visible). Root cause: the rounded-corner window region was built from `GetWindowRect` *screen* coordinates instead of window-relative ones, so the clipping region was shifted by the window's position on screen. Maximized mode was unaffected. The region is now built in window coordinates, and the tab WebView mount bounds respect the frame inset like the rest of the layout. Verified in both windowed and maximized modes.\n- **Downloads no longer saved as `.bin`**: files downloaded from URLs without an extension used to get a `.bin` suffix. They are now saved under their real (percent-decoded) name with no invented extension.\n\n## Release files\n- `KikyaBrowser-Setup.exe` — installer\n- `kikya-browser.exe` — portable build\n",
+      "published_at": "2026-12-14T15:00:59Z",
+      "html_url": "https://github.com/nazarvalyo-dotcom/kikya-browser/releases/tag/v0.4.0",
+      "assets": [
+        {
+          "name": "kikya-browser.exe",
+          "browser_download_url": "https://github.com/nazarvalyo-dotcom/kikya-browser/releases/download/v0.4.0/kikya-browser.exe",
+          "download_count": 5
+        },
+        {
+          "name": "KikyaBrowser-Setup.exe",
+          "browser_download_url": "https://github.com/nazarvalyo-dotcom/kikya-browser/releases/download/v0.4.0/KikyaBrowser-Setup.exe",
+          "download_count": 5
+        }
+      ],
+      "notes_source": "github"
+    },
     {
       "tag_name": "v0.3.2",
       "name": "Kikya Browser v0.3.2",
       "body": "# Kikya Browser v0.3.2\n\nHotfix on top of v0.3.1: animated panels for the ⋮ menu, Downloads, Bookmarks and History.\n\n## What's fixed / new\n\n- **Animated panels** — opening the ⋮ menu, Downloads, Bookmarks (saved) or History now plays a slide/fade-in with a staggered cascade of items; the panel title slides in too. Closing the panel animates out smoothly instead of disappearing instantly, and the empty state (\"Nothing here yet\") fades up when a list is empty.\n- **Section switching replays the motion** — jumping from the ⋮ menu to Downloads, Bookmarks or History restarts the panel animation in place, so every section feels consistently animated.\n- **Panel height-collapse fix** — previously, switching from the ⋮ menu to Downloads/Bookmarks/History first collapsed the chrome bar to its compact height and then rendered the panel clipped inside it, which looked broken. The panel now stays at full height and switches section in place.\n- Everything still respects `prefers-reduced-motion` — with reduced motion enabled, the panel opens/closes without animation.\n\n## Assets\n\n- `KikyaBrowser-Setup.exe` — installer (per-user, shortcuts + uninstall entry)\n- `kikya-browser.exe` — portable build, no install needed\n\n## Requirements\n\nWindows 10/11 with the WebView2 Runtime (preinstalled on Windows 11).\n",
       "published_at": "2026-12-13T22:41:10Z",
       "html_url": "https://github.com/nazarvalyo-dotcom/kikya-browser/releases/tag/v0.3.2",
-      "prerelease": false,
-      "draft": false,
       "assets": [
         {
           "name": "kikya-browser.exe",
-          "size": 4345344,
           "browser_download_url": "https://github.com/nazarvalyo-dotcom/kikya-browser/releases/download/v0.3.2/kikya-browser.exe",
-          "download_count": 12
+          "download_count": 17
         },
         {
           "name": "KikyaBrowser-Setup.exe",
-          "size": 4737536,
           "browser_download_url": "https://github.com/nazarvalyo-dotcom/kikya-browser/releases/download/v0.3.2/KikyaBrowser-Setup.exe",
-          "download_count": 12
+          "download_count": 16
         }
       ],
       "notes_source": "github"
@@ -923,18 +959,14 @@ window.__SNAP__ = {
       "body": "# Kikya Browser v0.3.1\n\nHotfix on top of v0.3.0: rounded window corners and animation polish.\n\n## What's fixed / new\n\n- **Rounded window corners** — the frameless window is now properly rounded, including over the page content. Windows 11 uses native DWM rounding (`DWMWA_WINDOW_CORNER_PREFERENCE`), which also un-rounds automatically when maximized; Windows 10 falls back to a rounded-rectangle window clip that reapplies on resize.\n- **Animations** — the find bar now slides in when opened; toolbar buttons, caption controls, the bookmark star and tab-close buttons give tactile press feedback; tab activation smoothly animates shadow and border. Everything respects `prefers-reduced-motion`.\n\n## Assets\n\n- `KikyaBrowser-Setup.exe` — installer (per-user, shortcuts + uninstall entry)\n- `kikya-browser.exe` — portable build, no install needed\n\n## Requirements\n\nWindows 10/11 with the WebView2 Runtime (preinstalled on Windows 11).\n",
       "published_at": "2026-12-13T22:28:18Z",
       "html_url": "https://github.com/nazarvalyo-dotcom/kikya-browser/releases/tag/v0.3.1",
-      "prerelease": false,
-      "draft": false,
       "assets": [
         {
           "name": "kikya-browser.exe",
-          "size": 4345344,
           "browser_download_url": "https://github.com/nazarvalyo-dotcom/kikya-browser/releases/download/v0.3.1/kikya-browser.exe",
           "download_count": 1
         },
         {
           "name": "KikyaBrowser-Setup.exe",
-          "size": 4737536,
           "browser_download_url": "https://github.com/nazarvalyo-dotcom/kikya-browser/releases/download/v0.3.1/KikyaBrowser-Setup.exe",
           "download_count": 2
         }
@@ -947,18 +979,14 @@ window.__SNAP__ = {
       "body": "## Kikya Browser v0.3.0\n\nLiquid-glass Material 3 redesign, gentle RAM tuning and bug fixes.\n\n### What's new\n- **Liquid Glass UI**: frosted-glass chrome — heavy backdrop blur + saturation over a rich gradient mesh, specular highlights, 1px light borders and layered elevation shadows on tabs, the address bar and panels.\n- **Gentle RAM tuning**: renderer-process limit (3), no pings, no device discovery / print preview / speech API — on top of the existing freeze/thaw and lazy restore. Nothing is unloaded or muted.\n- **Tab indicator fix**: background tabs are now correctly shown dimmed (\"frozen\") in the tab strip.\n- **README** claims corrected to match the actual browser flags.\n\n### Assets\n- `KikyaBrowser-Setup.exe` — installer (per-user install, shortcuts, uninstall entry)\n- `kikya-browser.exe` — portable build, no installation needed\n\nRequirements: Windows 10/11 with the WebView2 Runtime (preinstalled on current Windows).\n",
       "published_at": "2026-12-13T22:13:56Z",
       "html_url": "https://github.com/nazarvalyo-dotcom/kikya-browser/releases/tag/v0.3.0",
-      "prerelease": false,
-      "draft": false,
       "assets": [
         {
           "name": "kikya-browser.exe",
-          "size": 4341248,
           "browser_download_url": "https://github.com/nazarvalyo-dotcom/kikya-browser/releases/download/v0.3.0/kikya-browser.exe",
           "download_count": 1
         },
         {
           "name": "KikyaBrowser-Setup.exe",
-          "size": 4733440,
           "browser_download_url": "https://github.com/nazarvalyo-dotcom/kikya-browser/releases/download/v0.3.0/KikyaBrowser-Setup.exe",
           "download_count": 2
         }
@@ -971,18 +999,14 @@ window.__SNAP__ = {
       "body": "## Kikya Browser v0.2.0\n\nA fast, lightweight desktop browser written in Rust on top of WebView2 (Chromium).\n\n### What's new\n- **Built-in updater** — the browser checks GitHub releases on startup; the ⋮ menu offers \"Update to vX.Y.Z\" with one-click install.\n- **Single-file installer** — Desktop/Start Menu shortcuts and a standard uninstall entry (Settings → Apps).\n- Address bar shows the current site, Material 3 blurred UI, smooth animations.\n- New Tab Page, find-in-page, per-tab zoom, downloads panel, reopen-closed-tab.\n- Google sign-in works; inactive tabs freeze to save memory and restore lazily.\n\n### Install\nRun `KikyaBrowser-Setup.exe` — installs per-user to `%LOCALAPPDATA%\\Programs\\KikyaBrowser`. A portable `kikya-browser.exe` (no install) is also attached.\n\nRequires Windows 10/11 with the WebView2 Runtime (preinstalled on Windows 11).\n",
       "published_at": "2026-12-13T21:10:39Z",
       "html_url": "https://github.com/nazarvalyo-dotcom/kikya-browser/releases/tag/v0.2.0",
-      "prerelease": false,
-      "draft": false,
       "assets": [
         {
           "name": "kikya-browser.exe",
-          "size": 4341248,
           "browser_download_url": "https://github.com/nazarvalyo-dotcom/kikya-browser/releases/download/v0.2.0/kikya-browser.exe",
           "download_count": 1
         },
         {
           "name": "KikyaBrowser-Setup.exe",
-          "size": 4733440,
           "browser_download_url": "https://github.com/nazarvalyo-dotcom/kikya-browser/releases/download/v0.2.0/KikyaBrowser-Setup.exe",
           "download_count": 2
         }
@@ -995,12 +1019,9 @@ window.__SNAP__ = {
       "body": "Перший реліз: браузер на Rust поверх WebView2 (Chromium). Вкладки заморожуються без втрати стану сторінки, є закладки, історія, відновлення сесії та завантаження. Потрібен Windows 10/11 з WebView2.",
       "published_at": "2026-12-13T19:02:52Z",
       "html_url": "https://github.com/nazarvalyo-dotcom/kikya-browser/releases/tag/v0.1.0",
-      "prerelease": false,
-      "draft": false,
       "assets": [
         {
           "name": "kikya-browser.exe",
-          "size": 1591808,
           "browser_download_url": "https://github.com/nazarvalyo-dotcom/kikya-browser/releases/download/v0.1.0/kikya-browser.exe",
           "download_count": 4
         }
@@ -1016,7 +1037,7 @@ window.__SNAP__ = {
 
 const REPO = "nazarvalyo-dotcom/kikya-browser";
 const API = `https://api.github.com/repos/${REPO}/releases?per_page=10`;
-const CACHE_KEY = "kikya:releases:v1";
+const CACHE_KEY = "kikya:releases:v2";
 const CACHE_TTL = 10 * 60 * 1000; // 10 минут
 
 /* ------------------------------------------------------------------ */
@@ -1184,19 +1205,19 @@ async function loadReleases() {
   const fresh = cache.read();
   if (fresh) return { ...fresh, cached: true };
 
-  // 1) статический снимок из репозитория — быстро, без лимитов, работает всегда
+  // 1) живой GitHub API — свежие релизы подтягиваются сами
   try {
-    const snap = await fetchSnapshot();
-    cache.write(snap);
-    return { ...snap, cached: false };
+    const live = await fetchLive();
+    cache.write(live);
+    return { ...live, cached: false };
   } catch {
-    /* нет снимка — идём в API */
+    /* лимит API / нет сети — идём в снимок */
   }
 
-  // 2) живой GitHub API
-  const live = await fetchLive();
-  cache.write(live);
-  return { ...live, cached: false };
+  // 2) статический снимок из репозитория — фолбэк без лимитов
+  const snap = await fetchSnapshot();
+  cache.write(snap);
+  return { ...snap, cached: false };
 }
 
 /* ------------------------------------------------------------------ */
