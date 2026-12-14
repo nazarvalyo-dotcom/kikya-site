@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://r41593215-lgtm.github.io/kikya-site/sitemap.xml
+Sitemap: https://nazarvalyo-dotcom.github.io/kikya-site/sitemap.xml
